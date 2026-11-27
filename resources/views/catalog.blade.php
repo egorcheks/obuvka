@@ -2,22 +2,9 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Чудо Обувь — Каталог</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        dark: '#09090b',
-                        card: '#18181b',
-                        border: '#27272a',
-                        muted: '#a1a1aa'
-                    }
-                }
-            }
-        }
-    </script>
+    @vite(['resources/css/style.css', 'resources/js/app.js'])
 </head>
 <body class="bg-dark text-white p-8">
     

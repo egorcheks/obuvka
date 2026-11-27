@@ -3,21 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <title>Управление заказами</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        dark: '#09090b',
-                        card: '#18181b',
-                        border: '#27272a',
-                        muted: '#a1a1aa'
-                    }
-                }
-            }
-        }
-    </script>
+    @vite(['resources/css/style.css', 'resources/js/app.js'])
 </head>
 <body class="bg-dark text-white p-8">
     <div class="max-w-6xl mx-auto">
