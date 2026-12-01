@@ -12,7 +12,6 @@ class CatalogController extends Controller
     {
         $query = Product::with(['sizes', 'category']);
 
-        // Поиск и сортировка только для авторизованных
         if ($request->user()) {
             if ($q = $request->input('q')) {
                 $query->where('name', 'like', "%{$q}%");

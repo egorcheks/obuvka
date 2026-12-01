@@ -10,6 +10,7 @@ use App\Models\ProductSize;
 use App\Models\User;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\DB;
 
 class ImportDataSeeder extends Seeder
 {
@@ -19,8 +20,16 @@ class ImportDataSeeder extends Seeder
         $this->importProducts();
         $this->importStock();
         $this->importOrders();
+        $this->fixSequences();
     }
 
+    private function fixSequences(): void
+    {
+        if (DB::getDriverName() === 'pgsql') {
+            DB::statement("SELECT setval(pg_get_serial_sequence('orders', 'id'), coalesce(max(id), 1)) FROM orders");
+            DB::statement("SELECT setval(pg_get_serial_sequence('order_items', 'id'), coalesce(max(id), 1)) FROM order_items");
+        }
+    }
     private function readCsv(string $filename): array
     {
         $path = database_path("data/{$filename}");
@@ -32,22 +41,18 @@ class ImportDataSeeder extends Seeder
 
         $data = [];
         if (($handle = fopen($path, 'r')) !== false) {
-            // 1. Умное определение разделителя
             $firstLine = fgets($handle);
             $delimiter = ',';
             if (strpos($firstLine, ';') !== false) $delimiter = ';';
             elseif (strpos($firstLine, "\t") !== false) $delimiter = "\t";
             
             rewind($handle);
-            fgetcsv($handle, 1000, $delimiter); // Пропускаем заголовки
+            fgetcsv($handle, 1000, $delimiter);
 
             while (($row = fgetcsv($handle, 1000, $delimiter)) !== false) {
-                // Пропускаем пустые строки
                 if (empty($row) || !isset($row[0]) || trim($row[0]) === '') {
                     continue;
                 }
-
-                // Автоматически чиним кодировку (из Windows-1251 в UTF-8)
                 $row = array_map(function($val) {
                     if (!mb_check_encoding($val, 'UTF-8')) {
                         return mb_convert_encoding($val, 'UTF-8', 'Windows-1251');
@@ -68,7 +73,6 @@ class ImportDataSeeder extends Seeder
         $this->command->info('Импорт пользователей...');
 
         foreach ($this->readCsv('Users_import.csv') as $row) {
-            // Проверяем, что в строке есть все 5 колонок
             if (count($row) < 5) {
                 $this->command->warn("Пропущена строка в Users (не хватает колонок): " . implode(' | ', $row));
                 continue;

@@ -4,13 +4,9 @@
     <meta charset="UTF-8">
     <title>Корзина</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<style>
-    body {
-        background-color: #09090b !important;
-        color: white !important;
-    }
-</style>
+
 <body class="bg-zinc-950 text-white p-8 min-h-screen">
     <div class="max-w-5xl mx-auto">
         <a href="{{ route('home') }}" class="text-zinc-400 hover:text-white transition flex items-center gap-2 mb-6">

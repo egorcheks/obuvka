@@ -20,7 +20,6 @@ class CartController extends Controller
         return view('cart.index', compact('cart', 'total')); 
     }
 
-    // Добавить в корзину
     public function add(Request $request)
     {
         $request->validate([
@@ -30,14 +29,12 @@ class CartController extends Controller
 
         $productSize = ProductSize::with('product')->findOrFail($request->product_size_id);
 
-        // Проверка на остаток
         if ($request->quantity > $productSize->quantity) {
             return back()->with('error', 'Недостаточно товара на складе!');
         }
 
         $cart = session()->get('cart', []);
 
-        // Если товар уже есть в корзине, увеличиваем количество
         if (isset($cart[$productSize->id])) {
             $newQty = $cart[$productSize->id]['quantity'] + $request->quantity;
             if ($newQty > $productSize->quantity) {
@@ -45,7 +42,7 @@ class CartController extends Controller
             }
             $cart[$productSize->id]['quantity'] = $newQty;
         } else {
-            // Если товара нет, добавляем новую позицию
+
             $cart[$productSize->id] = [
                 'id' => $productSize->id,
                 'name' => $productSize->product->name,
@@ -61,7 +58,6 @@ class CartController extends Controller
         return redirect()->route('cart.index')->with('success', 'Товар добавлен в корзину!');
     }
 
-    // Удалить из корзины
     public function remove($id)
     {
         $cart = session()->get('cart', []);
@@ -72,9 +68,9 @@ class CartController extends Controller
         return back()->with('success', 'Товар удален из корзины');
     }
 
-    // Оформить заказ
     public function checkout(Request $request)
     {
+        
         $cart = session()->get('cart', []);
         
         if (empty($cart)) {
@@ -83,14 +79,13 @@ class CartController extends Controller
 
         $user = $request->user();
 
-        // Создаем заказ
         $order = Order::create([
+            'user_id' => $user->id,
             'customer_name' => trim($user->last_name . ' ' . $user->name . ' ' . $user->middle_name),
             'status' => 'new',
             'total' => 0,
         ]);
 
-        // Переносим товары из корзины в заказ
         foreach ($cart as $id => $item) {
             OrderItem::create([
                 'order_id' => $order->id,
@@ -99,17 +94,14 @@ class CartController extends Controller
                 'unit_price' => $item['price'],
             ]);
 
-            // Списываем остатки со склада
+
             $productSize = ProductSize::find($id);
             if ($productSize) {
                 $productSize->decrement('quantity', $item['quantity']);
             }
         }
 
-        // Пересчитываем итоговую сумму
         $order->recalcTotal();
-
-        // Очищаем корзину
         session()->forget('cart');
 
         return redirect()->route('orders.index')->with('success', 'Заказ №' . $order->id . ' успешно оформлен!');

@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <title>{{ $product->name }}</title>
-    @vite(['resources/css/style.css', 'resources/js/app.js'])
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="bg-dark text-white p-8">
     <div class="max-w-4xl mx-auto">

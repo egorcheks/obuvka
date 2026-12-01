@@ -8,7 +8,6 @@ use Illuminate\Http\Request;
 
 class AdminOrderController extends Controller
 {
-    // Проверка прав доступа
     private function checkAccess()
     {
         if (!in_array(auth()->user()->role, ['admin', 'manager'])) {
@@ -16,7 +15,6 @@ class AdminOrderController extends Controller
         }
     }
 
-    // Список всех заказов
     public function index()
     {
         $this->checkAccess();
@@ -24,7 +22,6 @@ class AdminOrderController extends Controller
         return view('admin.orders.index', compact('orders'));
     }
 
-    // Просмотр конкретного заказа
     public function show(Order $order)
     {
         $this->checkAccess();
@@ -32,7 +29,6 @@ class AdminOrderController extends Controller
         return view('admin.orders.show', compact('order'));
     }
 
-    // Форма редактирования заказа (только для админа)
     public function edit(Order $order)
     {
         $this->checkAccess();
@@ -42,7 +38,6 @@ class AdminOrderController extends Controller
         return view('admin.orders.edit', compact('order'));
     }
 
-    // Сохранение изменений
     public function update(Request $request, Order $order)
     {
         $this->checkAccess();
@@ -61,7 +56,6 @@ class AdminOrderController extends Controller
         return redirect()->route('admin.orders.index')->with('success', 'Статус заказа обновлен!');
     }
 
-    // Удаление заказа
     public function destroy(Order $order)
     {
         $this->checkAccess();
