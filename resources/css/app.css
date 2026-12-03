@@ -2,63 +2,8 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-    --bg-main: #09090b;
-    --bg-card: #18181b;
-    --border-color: #27272a;
-    --text-main: #f4f4f5;
-    --text-muted: #a1a1aa;
-    --btn-bg: #ffffff;
-    --btn-text: #000000;
-    --btn-hover: #e4e4e7;
-}
-
 body {
-    background-color: var(--bg-main) !important;
-    color: var(--text-main) !important;
-    font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
-}
-
-a {
-    color: var(--text-main);
-    text-decoration: none;
-    transition: opacity 0.2s;
-}
-
-.bg-custom-card {
-    background-color: var(--bg-card) !important;
-    border: 1px solid var(--border-color) !important;
-}
-
-.text-custom-muted {
-    color: var(--text-muted) !important;
-}
-
-.btn-custom {
-    background-color: var(--btn-bg) !important;
-    color: var(--btn-text) !important;
-    transition: background-color 0.2s;
-}
-
-.btn-custom:hover {
-    background-color: var(--btn-hover) !important;
-}
-
-.btn-outline-custom {
-    background-color: transparent !important;
-    color: var(--text-main) !important;
-    border: 1px solid var(--border-color) !important;
-    transition: background-color 0.2s;
-}
-
-.btn-outline-custom:hover {
-    background-color: var(--bg-card) !important;
-}
-
-.input-custom {
-    background-color: var(--bg-main) !important;
-    border: 1px solid var(--border-color) !important;
-    color: var(--text-main) !important;
-    border-radius: 0.5rem;
-    padding: 0.6rem 1rem;
+    font-family: 'Calibri', sans-serif;
+    background-color: #FFFFFF;
+    color: #000000;
 }

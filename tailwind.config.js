@@ -8,10 +8,14 @@ export default {
   theme: {
     extend: {
       colors: {
-        dark: '#09090b',
-        card: '#18181b',
-        border: '#27272a',
-        muted: '#a1a1aa'
+        main: '#FFFFFF',     // Основной фон
+        second: '#D2F6E7',   // Дополнительный фон
+        accent: '#70B2AF',   // Акцент (кнопки)
+        alert: '#FF8080',    // Красный (для остатков <= 3)
+        dark: '#000000'      // Текст
+      },
+      fontFamily: {
+        sans: ['Calibri', 'sans-serif'], // Шрифт по ТЗ
       }
     }
   },
